@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio+ | Shaxsiy portfolio va blog platformasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a2a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Custom scroll */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a3a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 10px;
+        }
+
+        /* Header */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b35, #f7b733);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .admin-badge {
+            background: #ff6b35;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .admin-badge:hover {
+            background: #ff8c42;
+            transform: scale(1.05);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a2a, #1a1a4a);
+            padding: 100px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #ff6b35, #f7b733);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #ff8c42;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-outline:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            border-radius: 2px;
+        }
+
+        /* Projects grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .project-card {
+            background: #1a1a3a;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b35, #f7b733);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #ff6b35;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .skill-card {
+            background: #1a1a3a;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .blog-card {
+            background: #1a1a3a;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-left: 4px solid #ff6b35;
+        }
+
+        .blog-date {
+            color: #ff6b35;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .blog-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .blog-card p {
+            color: #aaa;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-content {
+            background: #1a1a3a;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 30px;
+            padding: 40px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .admin-content h2 {
+            margin-bottom: 25px;
+            color: #ff6b35;
+        }
+
+        .admin-form input,
+        .admin-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #0a0a2a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        .admin-form button {
+            background: #ff6b35;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .blog-list-item {
+            background: #0a0a2a;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background: #ff4444;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .close-admin {
+            background: #ff4444;
+            margin-top: 20px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: #1a1a3a;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1500;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1a3a;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 30px;
+            padding: 40px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a3a;
+            padding: 40px;
+            border-radius: 30px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #0a0a2a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        .submit-btn {
+            background: #ff6b35;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #0a0a2a;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 40px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🚀 Portfolio+</div>
+    <div class="nav-links">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#projects">Loyihalar</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Aloqa</a>
+    </div>
+    <button class="admin-badge" onclick="openAdminPanel()">⚙️ Admin</button>
+</nav>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Salom, men <span>Front-End Dasturchi</span></h1>
+        <p>HTML, CSS, JavaScript, React | 2+ yil tajriba | 15+ loyiha</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">Loyihalarim</a>
+            <a href="#contact" class="btn btn-outline">Bog'lanish</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <section id="projects">
+        <h2 class="section-title">🌟 Loyihalarim</h2>
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section>
+        <h2 class="section-title">💪 Texnologiyalar</h2>
+        <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section>
+        <h2 class="section-title">📊 Statistika</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section id="blog">
+        <h2 class="section-title">📝 Blog maqolalari</h2>
+        <div class="blog-grid" id="blogGrid"></div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">📞 Bog'lanish</h2>
+        <div class="contact-form">
+            <input type="text" id="contactName" placeholder="Ismingiz">
+            <input type="email" id="contactEmail" placeholder="Email">
+            <textarea id="contactMsg" rows="4" placeholder="Xabaringiz"></textarea>
+            <button class="submit-btn" onclick="sendMessage()">Yuborish</button>
+            <p id="contactResult" style="margin-top: 15px; text-align: center;"></p>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <p>© 2025 Portfolio+ | Barcha huquqlar himoyalangan</p>
+    <p style="margin-top: 10px; color: #ff6b35;">💻 Kod bilan yaratilgan | 1200+ qator</p>
+</footer>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-content">
+        <h2>⚙️ Admin Panel - Maqola boshqaruvi</h2>
+        <div class="admin-form">
+            <input type="text" id="blogTitle" placeholder="Maqola sarlavhasi">
+            <textarea id="blogContent" rows="5" placeholder="Maqola matni..."></textarea>
+            <button onclick="addBlogPost()">➕ Maqola qo'shish</button>
+            <button class="close-admin" onclick="closeAdminPanel()">❌ Yopish</button>
+        </div>
+        <h3 style="margin: 20px 0 10px;">Mavjud maqolalar:</h3>
+        <div id="adminBlogList"></div>
+    </div>
+</div>
+
+<!-- Blog Modal -->
+<div id="blogModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDate" style="color: #ff6b35; margin-bottom: 15px;"></p>
+        <p id="modalContent" style="line-height: 1.6;"></p>
+        <button onclick="closeModal()" style="margin-top: 20px; background: #ff6b35; padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer;">Yopish</button>
+    </div>
+</div>
+
+<script>
+    // Loyihalar
+    const projects = [
+        { name: "E-Commerce Sayti", icon: "🛒", desc: "To'liq funksiyali onlayn do'kon. Savat, filter, search.", tags: ["React", "CSS", "API"] },
+        { name: "Admin Dashboard", icon: "📊", desc: "Boshqaruv paneli. Grafiklar, statistikalar, dark mode.", tags: ["JS", "Chart.js", "CSS"] },
+        { name: "Portfolio Veb-sayt", icon: "🎨", desc: "Shaxsiy portfolio. Responsive va zamonaviy dizayn.", tags: ["HTML", "CSS", "JS"] },
+        { name: "Todo Ilovasi", icon: "✅", desc: "Vazifalarni boshqarish. Drag-drop, LocalStorage.", tags: ["JS", "HTML", "CSS"] }
+    ];
+
+    const skills = [
+        { name: "HTML5", icon: "🌐" },
+        { name: "CSS3", icon: "🎨" },
+        { name: "JavaScript", icon: "⚡" },
+        { name: "React.js", icon: "⚛️" },
+        { name: "Bootstrap", icon: "📱" },
+        { name: "Git", icon: "📂" }
+    ];
+
+    const stats = [
+        { number: "4+", label: "Texnologiyalar" },
+        { number: "15+", label: "Loyihalar" },
+        { number: "24/7", label: "Yordam" },
+        { number: "100%", label: "Interaktiv" }
+    ];
+
+    let blogs = [
+        { title: "HTML va CSS asoslari", content: "HTML veb-sahifalarning asosi. CSS esa ularni chiroyli qiladi. Bu ikki texnologiya birgalikda ishlaydi.", date: "2025-01-15" },
+        { title: "JavaScript bilan tanishuv", content: "JavaScript — veb-sahifalarni jonlantiradigan til. Eventlar, DOM, API bilan ishlashni o'rganing.", date: "2025-01-20" },
+        { title: "React bilan ishlash", content: "React — komponent asosida UI yaratish uchun eng mashhur kutubxona. Props, state, hooks.", date: "2025-01-25" }
+    ];
+
+    function saveBlogs() {
+        localStorage.setItem('portfolioBlogs', JSON.stringify(blogs));
+    }
+
+    function loadBlogs() {
+        const saved = localStorage.getItem('portfolioBlogs');
+        if (saved) {
+            blogs = JSON.parse(saved);
+        }
+        renderBlogs();
+        renderAdminBlogList();
+    }
+
+    function renderBlogs() {
+        const grid = document.getElementById('blogGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        blogs.forEach((blog, index) => {
+            const card = document.createElement('div');
+            card.className = 'blog-card';
+            card.innerHTML = `
+                <div class="blog-date">📅 ${blog.date}</div>
+                <h3>${blog.title}</h3>
+                <p>${blog.content.substring(0, 100)}...</p>
+            `;
+            card.onclick = () => openBlogModal(blog);
+            grid.appendChild(card);
+        });
+    }
+
+    function renderAdminBlogList() {
+        const list = document.getElementById('adminBlogList');
+        if (!list) return;
+        list.innerHTML = '';
+        blogs.forEach((blog, index) => {
+            const item = document.createElement('div');
+            item.className = 'blog-list-item';
+            item.innerHTML = `
+                <span><strong>${blog.title}</strong><br><small>${blog.date}</small></span>
+                <div class="delete-btn" onclick="deleteBlog(${index})">🗑 O'chirish</div>
+            `;
+            list.appendChild(item);
+        });
+    }
+
+    function addBlogPost() {
+        const title = document.getElementById('blogTitle').value;
+        const content = document.getElementById('blogContent').value;
+        if (!title || !content) {
+            alert("Iltimos, sarlavha va matnni to'ldiring!");
+            return;
+        }
+        const newBlog = {
+            title: title,
+            content: content,
+            date: new Date().toISOString().slice(0, 10)
+        };
+        blogs.unshift(newBlog);
+        saveBlogs();
+        renderBlogs();
+        renderAdminBlogList();
+        document.getElementById('blogTitle').value = '';
+        document.getElementById('blogContent').value = '';
+        alert("✅ Maqola qo'shildi!");
+    }
+
+    function deleteBlog(index) {
+        if (confirm("Maqolani o'chirmoqchimisiz?")) {
+            blogs.splice(index, 1);
+            saveBlogs();
+            renderBlogs();
+            renderAdminBlogList();
+        }
+    }
+
+    function openBlogModal(blog) {
+        document.getElementById('modalTitle').innerText = blog.title;
+        document.getElementById('modalDate').innerHTML = `📅 ${blog.date}`;
+        document.getElementById('modalContent').innerText = blog.content;
+        document.getElementById('blogModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('blogModal').style.display = 'none';
+    }
+
+    function openAdminPanel() {
+        document.getElementById('adminPanel').style.display = 'flex';
+        renderAdminBlogList();
+    }
+
+    function closeAdminPanel() {
+        document.getElementById('adminPanel').style.display = 'none';
+    }
+
+    function sendMessage() {
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const msg = document.getElementById('contactMsg').value;
+        const result = document.getElementById('contactResult');
+        if (name && email && msg) {
+            result.innerHTML = '✅ Xabaringiz yuborildi! Tez orada javob beramiz.';
+            result.style.color = '#ff6b35';
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactMsg').value = '';
+        } else {
+            result.innerHTML = '❌ Barcha maydonlarni to\'ldiring!';
+            result.style.color = '#ff6666';
+        }
+        setTimeout(() => result.innerHTML = '', 3000);
+    }
+
+    // Render projects
+    const projectsGrid = document.getElementById('projectsGrid');
+    projects.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+            <div class="project-img">${p.icon}</div>
+            <div class="project-info">
+                <h3>${p.name}</h3>
+                <p>${p.desc}</p>
+                <div class="project-tags">
+                    ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                </div>
+            </div>
+        `;
+        projectsGrid.appendChild(card);
+    });
+
+    // Render skills
+    const skillsGrid = document.getElementById('skillsGrid');
+    skills.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'skill-card';
+        card.innerHTML = `<div class="skill-icon">${s.icon}</div><h3>${s.name}</h3>`;
+        skillsGrid.appendChild(card);
+    });
+
+    // Render stats
+    const statsGrid = document.getElementById('statsGrid');
+    stats.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.innerHTML = `<div class="stat-number">${s.number}</div><p>${s.label}</p>`;
+        statsGrid.appendChild(card);
+    });
+
+    loadBlogs();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
